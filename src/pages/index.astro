@@ -4,13 +4,16 @@ import Accueil from "../components/Accueil.astro";
 import ProjetsPhares from "../components/ProjetsPhares.astro";
 import Frise from "../components/Frise.astro";
 import Competences from "../components/Competences.astro";
-import { parcours } from "../site.js";
+import { parcours, formations } from "../site.js";
 ---
 <Base>
   <Accueil />
   <ProjetsPhares />
   <section class="section" id="parcours" aria-labelledby="titre-parcours">
     <div class="container"><h2 id="titre-parcours">Parcours</h2><Frise elements={parcours.slice(0, 3)} /></div>
+  </section>
+  <section class="section" id="etudes" aria-labelledby="titre-etudes">
+    <div class="container"><h2 id="titre-etudes">Études</h2><Frise elements={formations} /></div>
   </section>
   <Competences />
 </Base>

@@ -20,6 +20,7 @@ export const menu = [
   { titre: "Accueil", lien: "/" },
   { titre: "Projets", lien: "/projets/" },
   { titre: "Parcours", lien: "/parcours/" },
+  { titre: "Études", lien: "/#etudes" },
   { titre: "Compétences", lien: "/#competences" },
   { titre: "Contact", lien: "/#contact" },
 ];
@@ -55,18 +56,18 @@ export const parcours = [
 
 export const formations = [
   {
-    periode: "2024 – 2026",
+    periode: "2024 – 2026, 2 ans",
     titre: "Master E3A, parcours Systèmes Intelligents Automobile et Aéronautique",
     lieu: "Université Paris-Saclay",
     detail: "Formation suivie en alternance chez SAUR.",
   },
   {
-    periode: "2023 – 2024",
+    periode: "2023 – 2024, 1 an",
     titre: "Licence de Physique, parcours Électronique, Énergie électrique, Automatique",
     lieu: "Université Paris-Saclay",
   },
   {
-    periode: "2020 – 2023",
+    periode: "2020 – 2023, 3 ans",
     titre: "Classes préparatoires et 1re année de cycle ingénieur en Automatique",
     lieu: "École Supérieure des Sciences Appliquées",
   },
