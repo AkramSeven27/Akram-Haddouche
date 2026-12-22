@@ -1,0 +1,7 @@
+---
+import { url, estVideo } from "../liens.js";
+const { src, alt, class: classe, direct = false } = Astro.props;
+---
+{estVideo(src)
+  ? <video class={classe} src={url(src)} aria-label={alt} autoplay muted loop playsinline controls={direct} preload="metadata" />
+  : <img class={classe} src={url(src)} alt={alt} loading={direct ? "eager" : "lazy"} />}

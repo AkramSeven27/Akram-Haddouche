@@ -1,0 +1,42 @@
+---
+import Media from "./Media.astro";
+import { lireProjets } from "../projets.js";
+import { url } from "../liens.js";
+const [premier, ...autres] = (await lireProjets()).filter((p) => p.data.misEnAvant);
+---
+<section class="section" id="phares" aria-labelledby="titre-phares">
+  <div class="container">
+    <h2 id="titre-phares">Projets phares</h2>
+    <div class="phare-section">
+      {premier && (
+        <article class="phare-featured-showcase fade-in-section">
+          <div class="phare-featured-media"><Media src={premier.data.media} alt={premier.data.mediaAlt} class="phare-media-element" /></div>
+          <div class="phare-featured-copy">
+            <h3>{premier.data.titre}</h3>
+            <p>{premier.data.resume}</p>
+            <ul class="phare-impact-list">{premier.data.points.map((x) => <li>{x}</li>)}</ul>
+            <div class="phare-tag-row">{premier.data.technologies.map((t) => <span class="phare-tag">{t}</span>)}</div>
+            <div class="project-links"><a class="project-link-btn" href={url(`/projets/${premier.id}/`)}>Voir le projet</a></div>
+          </div>
+        </article>
+      )}
+      <div class="phare-case-grid">
+        {autres.map(({ id, data }) => (
+          <article class="phare-case-card fade-in-section">
+            <div class="phare-case-media"><Media src={data.media} alt={data.mediaAlt} class="phare-media-element" /><span class="phare-case-category">{data.categorie}</span></div>
+            <div class="phare-case-body">
+              <h3>{data.titre}</h3>
+              <p>{data.resume}</p>
+              <ul class="phare-case-highlights">{data.points.map((x) => <li>{x}</li>)}</ul>
+              <div class="phare-card-footer">
+                <div class="phare-tag-row">{data.technologies.map((t) => <span class="phare-tag">{t}</span>)}</div>
+                <div class="project-links"><a class="project-link-btn" href={url(`/projets/${id}/`)}>Voir le projet</a></div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="projects-toggle-wrap"><a class="projects-toggle-btn" style="text-decoration:none" href={url("/projets/")}>Tous les projets</a></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import { site } from "../site.js";
+import { url } from "../liens.js";
+const fond = `linear-gradient(to bottom, rgba(10,18,28,0) 40%, rgba(10,18,28,.8) 100%), url(${url("/images/accueil.svg")})`;
+---
+<section class="section" id="home" aria-label={site.nom}>
+  <div class="container">
+    <div class="header-wrapper" style={{ backgroundImage: fond }}>
+      <div class="hero-content">
+        <h1 class="hero-name">Bonjour, je suis {site.nom}</h1>
+        <p class="hero-role-line">Ingénieur en <strong class="hero-specialty" id="specialite" data-liste={JSON.stringify(site.specialites)}>{site.specialites[0]}</strong></p>
+        <p class="hero-summary">{site.accroche}</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#phares">Voir mes projets</a>
+          {site.cv && <a class="secondary-btn" href={url(site.cv)}>Télécharger le CV</a>}
+          {site.linkedin && <a class="secondary-btn" href={site.linkedin}>LinkedIn</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const el = document.getElementById("specialite");
+  if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const liste: string[] = JSON.parse(el.dataset.liste!);
+    let i = 0, n = liste[0].length, efface = true;
+    const pas = () => {
+      n += efface ? -1 : 1;
+      el.textContent = liste[i].slice(0, n) || "\u00a0";
+      let delai = efface ? 40 : 75;
+      if (efface && n === 0) { efface = false; i = (i + 1) % liste.length; }
+      else if (!efface && n === liste[i].length) { efface = true; delai = 2200; }
+      setTimeout(pas, delai);
+    };
+    setTimeout(pas, 2200);
+  }
+</script>

@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import Media from "../../components/Media.astro";
+import { lireProjets } from "../../projets.js";
+import { url } from "../../liens.js";
+const projets = await lireProjets();
+const categories = [...new Set(projets.map((p) => p.data.categorie))];
+---
+<Base titre="Projets">
+  <section class="page">
+    <h1>Projets</h1>
+    <div class="filtres" role="group" aria-label="Filtrer par domaine">
+      <button type="button" data-filtre="" aria-pressed="true">Tous</button>
+      {categories.map((c) => <button type="button" data-filtre={c} aria-pressed="false">{c}</button>)}
+    </div>
+    <div class="projects-grid">
+      {projets.map(({ id, data }) => (
+        <article class="project-card" data-categorie={data.categorie}>
+          <div class="project-media"><Media src={data.media} alt={data.mediaAlt} class="project-media-element" /><span class="project-tag">{data.brouillon ? "Brouillon" : data.categorie}</span></div>
+          <div class="project-body">
+            <h2 style="margin:0;font-size:1.12rem;text-align:left">{data.titre}</h2>
+            <p class="project-subtitle">{data.cadre}, {data.periode}</p>
+            <p class="project-description">{data.resume}</p>
+            <div class="project-links"><a class="project-link-btn" href={url(`/projets/${id}/`)}>Voir le projet</a></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<script>
+  const boutons = document.querySelectorAll<HTMLButtonElement>("[data-filtre]");
+  boutons.forEach((b) => b.addEventListener("click", () => {
+    boutons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll<HTMLElement>("[data-categorie]").forEach((c) => {
+      c.hidden = !!b.dataset.filtre && c.dataset.categorie !== b.dataset.filtre;
+    });
+  }));
+</script>

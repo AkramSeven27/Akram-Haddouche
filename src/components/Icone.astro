@@ -1,0 +1,14 @@
+---
+const traces = {
+  automate: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M13 5v14M5.5 9v0M10.5 9h0M16 9h2M16 13h2"/>',
+  ecran: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M6 12l3-3 3 2 5-4"/>',
+  robot: '<path d="M4 20h8M8 20v-5M8 15l4-7M12 8l6 2M18 10v3M16 13h4M16 13v3M20 13v3"/><circle cx="8" cy="14" r="1.5"/><circle cx="12" cy="7.5" r="1.5"/>',
+  puce: '<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+  courbe: '<path d="M4 4v16h16M4 12h0M6 18c2-14 5-12 7-9s4 1 7 1"/>',
+  cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  reseau: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+  outil: '<path d="M14.5 6.5a4 4 0 0 1 5-3l-2.5 2.5 1 2 2 1 2-2.500a4 4 0 0 1-5.500 4.500L8 19.500a2 2 0 0 1-3-3l8.500-8z"/>',
+};
+const { nom } = Astro.props;
+---
+<svg class="competence-icone" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={traces[nom] ?? traces.puce} />

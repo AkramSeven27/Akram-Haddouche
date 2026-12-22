@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import Frise from "../components/Frise.astro";
+import { parcours, formations } from "../site.js";
+---
+<Base titre="Parcours">
+  <section class="page">
+    <h1>Parcours</h1>
+    <h2>Expérience</h2><Frise elements={parcours} />
+    <h2>Formation</h2><Frise elements={formations} />
+  </section>
+</Base>

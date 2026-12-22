@@ -1,0 +1,21 @@
+{
+  "name": "portfolio-akram",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "image": "node scripts/image.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "astro": "^5.18.2",
+    "sass": "^2.2.0",
+    "sharp": "^0.35.6"
+  }
+}

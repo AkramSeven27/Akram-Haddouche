@@ -1,0 +1,30 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Media from "../../components/Media.astro";
+import { lireProjets } from "../../projets.js";
+import { url } from "../../liens.js";
+export async function getStaticPaths() {
+  return (await lireProjets()).map((projet) => ({ params: { id: projet.id }, props: { projet } }));
+}
+const { projet } = Astro.props;
+const { data } = projet;
+const { Content } = await render(projet);
+---
+<Base titre={data.titre} description={data.resume}>
+  <article class="page">
+    <a class="retour" href={url("/projets/")}>Tous les projets</a>
+    <h1>{data.titre}</h1>
+    <p class="page-intro">{data.resume}</p>
+    <div class="projet-media"><Media src={data.media} alt={data.mediaAlt} class="project-media-element" direct /></div>
+    <div class="projet-corps">
+      <div class="prose"><Content /></div>
+      <aside class="fiche"><dl>
+        <dt>Cadre</dt><dd>{data.cadre}</dd>
+        <dt>Période</dt><dd>{data.periode}</dd>
+        <dt>Rôle</dt><dd>{data.role}</dd>
+        <dt>Technologies</dt><dd>{data.technologies.join(", ")}</dd>
+      </dl></aside>
+    </div>
+  </article>
+</Base>
