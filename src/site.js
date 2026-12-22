@@ -10,7 +10,7 @@ export const site = {
 
   // À COMPLÉTER : un champ vide n'est pas affiché sur le site.
   email: "akram.haddouche7@gmail.com",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/ahaddouche",
   github: "https://github.com/AkramSeven27",
   cv: "", // ex. "/cv-akram-haddouche.pdf" (fichier dans public/, sans adresse ni téléphone)
 };
@@ -30,19 +30,19 @@ export const parcours = [
     titre: "Chargé de projet informatique industrielle",
     lieu: "RDT Ingénieurs France, mission chez SUEZ",
     detail:
-      "Étude et développement de projets de supervision centralisée sous Topkapi, et cellule robotisée KUKA avec caméra.",
+      "Étude et développement de projets de supervision, en France et à l'international : spécifications, architecture réseau, centralisation sous Topkapi, tests et validation avec le client. Cellule robotisée KUKA avec caméra.",
   },
   {
     periode: "Sept. 2024 – août 2026",
     titre: "Chargé de projet automatisme et supervision (alternance)",
     lieu: "SAUR, département Informatique industrielle",
     detail:
-      "Projets menés de l'appel d'offres à la mise en service : étude, chiffrage, choix du matériel, programmation Schneider et Siemens, supervision, essais et SAV sur site.",
+      "Projets menés de l'appel d'offres à la mise en service : étude, chiffrage, choix du matériel, programmation Schneider M580 et M340, banc de test Siemens S7-1500, supervision, essais, mise en service et SAV sur site.",
   },
   {
     periode: "2023, 6 mois",
     titre: "Stage : conception et commande d'un drone",
-    lieu: "CDTA",
+    lieu: "Centre de Développement des Technologies Avancées (CDTA)",
     detail: "Dimensionnement des moteurs, CAO, choix des capteurs et commande PID validée par des vols réels.",
   },
   {
@@ -55,20 +55,35 @@ export const parcours = [
 
 export const formations = [
   {
-    periode: "Master 2",
-    titre: "Robotique et automatique, parcours Systèmes intelligents",
+    periode: "2024 – 2026",
+    titre: "Master E3A, parcours Systèmes Intelligents Automobile et Aéronautique",
     lieu: "Université Paris-Saclay",
     detail: "Formation suivie en alternance chez SAUR.",
   },
+  {
+    periode: "2023 – 2024",
+    titre: "Licence de Physique, parcours Électronique, Énergie électrique, Automatique",
+    lieu: "Université Paris-Saclay",
+  },
+  {
+    periode: "2020 – 2023",
+    titre: "Classes préparatoires et 1re année de cycle ingénieur en Automatique",
+    lieu: "École Supérieure des Sciences Appliquées",
+  },
+];
+
+export const langues = [
+  { periode: "Français", titre: "Bilingue" },
+  { periode: "Anglais", titre: "C1 (TOEIC), technique écrit et oral" },
 ];
 
 export const competences = [
-  { icone: "automate", titre: "Automates", detail: "Schneider M340, M580, Twido ; Siemens S7-1500" },
-  { icone: "ecran", titre: "Supervision", detail: "Topkapi, PcVue" },
-  { icone: "robot", titre: "Robotique", detail: "KUKA, ROS, SLAM" },
-  { icone: "puce", titre: "Embarqué", detail: "STM32, FreeRTOS" },
+  { icone: "automate", titre: "Automates", detail: "Schneider M580, M340, Twido ; Siemens S7-1500 ; Control Expert, TIA Portal" },
+  { icone: "ecran", titre: "Supervision", detail: "Topkapi, PcVue, ControlMaestro, Vijeo Designer" },
+  { icone: "robot", titre: "Robotique", detail: "KUKA, vision caméra, ROS, SLAM" },
+  { icone: "reseau", titre: "Réseaux", detail: "Ethernet industriel, Modbus TCP/IP, Profinet" },
   { icone: "courbe", titre: "Commande", detail: "MATLAB, Simulink, PID, observateurs" },
-  { icone: "cube", titre: "Conception 3D", detail: "SolidWorks" },
-  { icone: "reseau", titre: "Réseaux", detail: "Modbus TCP, architecture client-serveur" },
-  { icone: "outil", titre: "Terrain", detail: "Essais, mise en service, SAV" },
+  { icone: "cube", titre: "Conception", detail: "SolidWorks, See Electrical" },
+  { icone: "puce", titre: "Informatique", detail: "Python, SQL, Linux, STM32" },
+  { icone: "outil", titre: "Projet et terrain", detail: "Étude, chiffrage, essais, mise en service, SAV" },
 ];
