@@ -3,7 +3,7 @@ titre: Supervision centralisée sous Topkapi
 resume: Plusieurs supervisions de sites de prélèvement d'eau réunies dans une application centrale.
 categorie: Supervision
 periode: "2026"
-cadre: Mission pour un grand groupe de l’eau
+cadre: Mission chez SUEZ
 role: Chargé de projet informatique industrielle
 technologies: [Topkapi, SCADA, Informatique industrielle]
 points:

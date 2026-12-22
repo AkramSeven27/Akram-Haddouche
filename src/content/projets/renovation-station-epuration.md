@@ -3,7 +3,7 @@ titre: Rénovation de l'automatisme d'une station d'épuration
 resume: Renouvellement des automates et de la supervision d’une station d’épuration.
 categorie: Automatisme
 periode: Alternance 2024 – 2026
-cadre: Alternance, mémoire de master
+cadre: SAUR, mémoire de master
 role: Chargé de projet automatisme et supervision
 technologies: [Schneider, SCADA, Traitement de l'eau]
 points:
@@ -21,7 +21,7 @@ Ce projet de renouvellement de l'automatisme et de la supervision a servi de suj
 
 ## Mon rôle
 
-Je suis intervenu comme chargé de projet pendant mon alternance.
+Je suis intervenu comme chargé de projet pendant mon alternance chez SAUR.
 
 <!-- À COMPLÉTER
 ## Solution

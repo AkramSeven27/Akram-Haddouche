@@ -3,7 +3,7 @@ titre: Robot pick-and-place KUKA guidé par caméra
 resume: Un robot KUKA équipé d'une caméra saisit et dépose des compteurs d'eau.
 categorie: Robotique
 periode: "2026"
-cadre: Mission pour un grand groupe de l’eau
+cadre: Mission chez SUEZ
 role: Programmation, tests et intégration
 technologies: [KUKA, Vision, Pick-and-place]
 points:

@@ -6,10 +6,10 @@ export const site = {
   specialites: ["automatisme", "robotique", "supervision SCADA", "informatique industrielle"],
   accroche:
     "De l'étude à la mise en service : automates, supervision et robots pour l'industrie et le traitement de l'eau.",
-  contact: "Un projet en automatisme ou en robotique ? Parlons-en.",
+  contact: "Un projet en automatisme ou en robotique ? Écrivez-moi.",
 
   // À COMPLÉTER : un champ vide n'est pas affiché sur le site.
-  email: "",
+  email: "akram.haddouche7@gmail.com",
   linkedin: "",
   github: "https://github.com/AkramSeven27",
   cv: "", // ex. "/cv-akram-haddouche.pdf" (fichier dans public/, sans adresse ni téléphone)
@@ -28,14 +28,14 @@ export const parcours = [
   {
     periode: "Depuis sept. 2026",
     titre: "Chargé de projet informatique industrielle",
-    lieu: "RDT Ingénieurs France, mission pour un grand groupe de l’eau",
+    lieu: "RDT Ingénieurs France, mission chez SUEZ",
     detail:
       "Étude et développement de projets de supervision centralisée sous Topkapi, et cellule robotisée KUKA avec caméra.",
   },
   {
     periode: "Sept. 2024 – août 2026",
     titre: "Chargé de projet automatisme et supervision (alternance)",
-    lieu: "Grand groupe de l’eau, département Informatique industrielle",
+    lieu: "SAUR, département Informatique industrielle",
     detail:
       "Projets menés de l'appel d'offres à la mise en service : étude, chiffrage, choix du matériel, programmation Schneider et Siemens, supervision, essais et SAV sur site.",
   },
@@ -58,7 +58,7 @@ export const formations = [
     periode: "Master 2",
     titre: "Robotique et automatique, parcours Systèmes intelligents",
     lieu: "Université Paris-Saclay",
-    detail: "Formation suivie en alternance.",
+    detail: "Formation suivie en alternance chez SAUR.",
   },
 ];
 
