@@ -1,11 +1,10 @@
 ---
 import { site } from "../site.js";
 import { url } from "../liens.js";
-const fond = `linear-gradient(to bottom, rgba(10,18,28,0) 40%, rgba(10,18,28,.8) 100%), url(${url("/images/accueil.svg")})`;
 ---
 <section class="section" id="home" aria-label={site.nom}>
   <div class="container">
-    <div class="header-wrapper" style={{ backgroundImage: fond }}>
+    <div class="header-wrapper">
       <div class="hero-content">
         <h1 class="hero-name">Bonjour, je suis {site.nom}</h1>
         <p class="hero-role-line">Ingénieur en <strong class="hero-specialty" id="specialite" data-liste={JSON.stringify(site.specialites)}>{site.specialites[0]}</strong></p>
@@ -16,6 +15,7 @@ const fond = `linear-gradient(to bottom, rgba(10,18,28,0) 40%, rgba(10,18,28,.8)
           {site.linkedin && <a class="secondary-btn" href={site.linkedin}>LinkedIn</a>}
         </div>
       </div>
+      <img class="hero-illustration" src={url("/images/accueil.svg")} alt="" />
     </div>
   </div>
 </section>
