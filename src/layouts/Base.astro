@@ -1,9 +1,10 @@
 ---
-import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/sora";
+import "@fontsource-variable/hanken-grotesk";
 import "../styles/site.css";
 import { site, menu } from "../site.js";
 import { url } from "../liens.js";
-const { titre, description = site.description, couleur = "orange" } = Astro.props;
+const { titre, description = site.description } = Astro.props;
 const complet = titre ? `${titre} | ${site.nom}` : `${site.nom} | ${site.metier}`;
 const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -24,7 +25,9 @@ const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
   </head>
-  <body class={`c-${couleur}`}>
+  <body>
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <div class="avance" aria-hidden="true"></div>
     <a class="saut" href="#contenu">Aller au contenu</a>
     <header class="tete"><nav class="large" aria-label="Menu principal">
       <a class="marque" href={url("/")}>{site.nom}</a>
@@ -32,10 +35,12 @@ const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
     </nav></header>
     <main id="contenu"><slot /></main>
     <footer id="contact"><div class="large">
-      <h2>Un poste ou un projet à me proposer ?</h2>
+      <h2>Travaillons ensemble.</h2>
+      <p class="invite">Un poste, une mission ou un projet en automatisme ou en robotique ?</p>
       <a class="courriel" href={`mailto:${site.email}`}>{site.email}</a>
       <p class="liens"><a href={site.linkedin}>LinkedIn</a><a href={site.github}>GitHub</a>{site.cv && <a href={url(site.cv)}>Télécharger le CV</a>}</p>
       <p class="fin">© {new Date().getFullYear()} {site.nom}</p>
     </div></footer>
+    <script>import "../scripts/page.js";</script>
   </body>
 </html>

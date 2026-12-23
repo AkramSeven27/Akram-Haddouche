@@ -6,9 +6,7 @@ periode: "2026"
 cadre: Mission chez SUEZ
 role: Chargé de projet informatique industrielle
 technologies: [Topkapi, SCADA, Sofrel S4W]
-couleur: bleu
-dessin: supervision
-mediaAlt: Écran de supervision relié à plusieurs sites distants
+motif: reseau
 etapes:
   - titre: Intégrer
     texte: Raccordement des postes de télégestion Sofrel S4W.

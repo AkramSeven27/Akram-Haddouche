@@ -6,9 +6,9 @@ periode: "2026"
 cadre: Mission chez SUEZ
 role: Programmation, tests et intégration
 technologies: [KUKA, Vision par caméra, Pick-and-place]
-couleur: gris
-dessin: robot
-mediaAlt: Bras robotisé orange déplaçant un compteur d'eau sous une caméra
+scene: true
+media: /images/robot-cellule.webp
+mediaAlt: Robot orange tenant un compteur d'eau sous une caméra industrielle, image de synthèse
 etapes:
   - titre: Programmer
     texte: Écriture du cycle de prise et de dépose des compteurs.

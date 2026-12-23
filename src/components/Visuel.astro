@@ -1,11 +1,13 @@
 ---
-// Affiche la photo ou la vidéo si "media" est rempli, sinon le dessin.
-import Dessin from "./Dessin.astro";
+// Photo ou vidéo si "media" est rempli, sinon un motif animé.
 import { url, estVideo } from "../liens.js";
-const { data } = Astro.props;
+const { data, direct = false } = Astro.props;
+const apercu = import.meta.env.DEV || process.env.APERCU === "1";
 ---
 {data.media
   ? estVideo(data.media)
     ? <video class="photo" src={url(data.media)} aria-label={data.mediaAlt} autoplay muted loop playsinline />
-    : <img class="photo" src={url(data.media)} alt={data.mediaAlt} />
-  : <div class="cadre-dessin" role="img" aria-label={data.mediaAlt}><Dessin nom={data.dessin} /></div>}
+    : <img class="photo" src={url(data.media)} alt={data.mediaAlt} loading={direct ? "eager" : "lazy"} />
+  : <canvas class="motif" data-motif={data.motif} aria-hidden="true" />}
+{!data.media && apercu && <span class="a-remplacer">Votre photo ici</span>}
+<script>import "../scripts/motif.js";</script>

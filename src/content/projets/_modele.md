@@ -6,9 +6,12 @@ periode: "2026"
 cadre: Entreprise ou école
 role: Votre rôle
 technologies: [Techno 1, Techno 2]
-couleur: orange # gris, bleu, turquoise, jaune ou orange
 media: /images/nom-du-projet.webp
 mediaAlt: Description de l'image
+motif: reseau # si pas encore de photo : reseau, ondes ou vol
+# photos:
+#   - src: /images/autre-photo.webp
+#     legende: Ce que montre la photo
 etapes:
   - titre: Première étape
     texte: Ce que vous avez fait.

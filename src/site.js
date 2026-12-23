@@ -4,8 +4,8 @@ export const site = {
   metier: "Ingénieur automatisme et robotique",
   description:
     "Akram Haddouche, ingénieur automatisme et robotique : supervision SCADA, automates Schneider et Siemens, robots KUKA. Projets, parcours et contact.",
-  titre: "Je fais travailler ensemble robots, automates et supervision.",
-  accroche: "Ingénieur automatisme et robotique, j'interviens de l'étude à la mise en service, au bureau comme sur le terrain.",
+  manifeste:
+    "Je conçois, je programme et je mets en service des systèmes où robots, automates et supervision travaillent ensemble. De l'étude au bureau jusqu'au dernier réglage sur site.",
   email: "akram.haddouche7@gmail.com",
   linkedin: "https://www.linkedin.com/in/ahaddouche",
   github: "https://github.com/AkramSeven27",
@@ -22,7 +22,14 @@ export const menu = [
   { titre: "Contact", lien: "#contact", mobile: true },
 ];
 
-// Bandeau sous l'accueil : ce qu'un recruteur cherche en premier.
+// Les trois temps de la scène 3D, pendant le défilement.
+export const temps = [
+  { titre: "Voir", texte: "Une caméra repère le compteur d'eau avant que le robot ne bouge." },
+  { titre: "Saisir", texte: "Le robot KUKA prend la pièce et la dépose. J'ai programmé le cycle, intégré la caméra et validé l'ensemble sur site.", lien: "/projets/robot-kuka-compteurs/", bouton: "Voir ce projet" },
+  { titre: "Superviser", texte: "Automates et supervision : l'état d'une installation d'eau se lit et se pilote depuis un écran." },
+];
+
+// Chiffres et repères : ce qu'un recruteur cherche en premier.
 export const reperes = [
   { valeur: "SUEZ et SAUR", texte: "projets menés dans l'eau" },
   { valeur: "2 ans", texte: "d'alternance en automatisme" },

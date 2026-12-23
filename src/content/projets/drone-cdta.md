@@ -6,9 +6,7 @@ periode: 2023, 6 mois
 cadre: Stage au CDTA
 role: Conception et commande
 technologies: [MATLAB, Commande PID, CAO]
-couleur: jaune
-dessin: drone
-mediaAlt: Drone à quatre hélices vu de dessus
+motif: vol
 etapes:
   - titre: Concevoir
     texte: Conception des moteurs et modélisation en CAO.

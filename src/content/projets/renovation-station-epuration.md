@@ -6,9 +6,7 @@ periode: Alternance 2024 – 2026
 cadre: SAUR, mémoire de master
 role: Chargé de projet automatisme et supervision
 technologies: [Schneider M340, PcVue, Twido, ControlMaestro]
-couleur: turquoise
-dessin: station
-mediaAlt: Bassins d'une station d'épuration pilotés par un automate
+motif: ondes
 etapes:
   - titre: Migrer l'automate
     texte: Passage du programme Twido vers un Schneider M340.

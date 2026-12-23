@@ -1,0 +1,16 @@
+---
+import Visuel from "./Visuel.astro";
+import { url } from "../liens.js";
+const { projet, titre: Titre = "h3" } = Astro.props;
+const { data, id } = projet;
+---
+<article class="panneau">
+  <a href={url(`/projets/${id}/`)}>
+    <div class="panneau-visuel" style={`view-transition-name:v-${id}`}><Visuel data={data} /></div>
+    <div class="panneau-texte">
+      <p>{data.brouillon ? "Brouillon" : data.categorie}<span>{data.cadre}</span><span>{data.periode}</span></p>
+      <Titre>{data.titre}</Titre>
+      <div class="panneau-bas"><p>{data.resume}</p><span class="fleche">Ouvrir le projet<svg viewBox="0 0 48 12" width="48" height="12" fill="none" stroke="currentColor" stroke-width="1.500" aria-hidden="true"><path d="M0 6h46M41 1l5 5-5 5" /></svg></span></div>
+    </div>
+  </a>
+</article>

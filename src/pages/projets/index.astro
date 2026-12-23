@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Carte from "../../components/Carte.astro";
+import Panneau from "../../components/Panneau.astro";
 import { lireProjets } from "../../projets.js";
 const projets = await lireProjets();
 ---
-<Base titre="Projets"><section class="page large"><h1>Tous les projets</h1><div class="cartes">{projets.map((p) => <Carte projet={p} titre="h2" />)}</div></section></Base>
+<Base titre="Projets"><section class="page"><h1 class="large titre">Tous les projets</h1><div class="pile">{projets.map((p) => <Panneau projet={p} titre="h2" />)}</div></section></Base>

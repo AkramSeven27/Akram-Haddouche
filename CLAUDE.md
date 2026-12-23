@@ -3,10 +3,10 @@
 Site Astro statique, en français, publié sur GitHub Pages.
 
 ## Où modifier quoi
-- Projets : un fichier par projet dans `src/content/projets/` (modèle : `_modele.md`). Page et carte se créent seules. `couleur` choisit la couleur de la page, `dessin` un dessin animé fourni, `media` une photo ou vidéo (elle remplace le dessin).
-- Identité, contact, menu, repères, méthode, parcours, études, compétences : `src/site.js`
+- Projets : un fichier par projet dans `src/content/projets/` (modèle : `_modele.md`). Page et carte se créent seules. `media` : photo ou vidéo principale. Sans elle, `motif` (reseau, ondes, vol) affiche des lignes animées. `photos` : galerie de la page. `scene: true` : robot 3D.
+- Identité, contact, menu, textes de la scène 3D, repères, méthode, parcours, études, compétences : `src/site.js`
 - Couleurs : haut de `src/styles/site.css`
-- Dessins animés : `src/components/Robot.astro` et `Dessin.astro`
+- Dessins animés : robot 3D `src/scripts/cellule.js` (vues de caméra dans `VUES`), motifs `src/scripts/motif.js`
 - Images et vidéos : `public/images/`
 
 ## Commandes
@@ -21,4 +21,4 @@ Site Astro statique, en français, publié sur GitHub Pages.
 - Tout lien interne passe par `url()` de `src/liens.js`.
 - Ne pas faire de commit ni de push sans accord explicite.
 - Textes courts : besoin, rôle, étapes, résultat.
-- Style : aplats de couleur franche, une couleur par projet, titres larges en Archivo. Pas de dégradé ni d'ombre.
+- Style : fond graphite, orange réservé au robot et aux actions, bleu glace pour la vision, titres fins en Sora, lignes fines, angles coupés. Photos en plein écran. Site utilisable sans WebGL et avec animations réduites.

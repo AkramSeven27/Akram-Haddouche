@@ -13,8 +13,10 @@
     "image": "node scripts/image.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/sora": "^5.3.1",
     "astro": "^5.18.2",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
   }
 }
