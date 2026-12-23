@@ -70,6 +70,7 @@ export const formations = [
     periode: "2020 – 2023, 3 ans",
     titre: "Classes préparatoires et 1re année de cycle ingénieur en Automatique",
     lieu: "École Supérieure des Sciences Appliquées",
+    detail: "Classé 14e au concours des classes préparatoires (CPGE).",
   },
 ];
 
