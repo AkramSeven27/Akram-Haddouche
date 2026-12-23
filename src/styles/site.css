@@ -34,6 +34,7 @@ ol, dl { list-style: none; padding: 0; } a { color: inherit; } [hidden] { displa
 .scene { position: relative; height: 400svh; }
 .scene-fixe { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(ellipse 70% 62% at 58% 42%, #333a41 0, #1a1d21 46%, var(--nuit) 100%); }
 .scene-fixe canvas, .secours { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.secours { object-position: 72% 50%; filter: brightness(.62); }
 .scene-fixe canvas { opacity: 0; transition: opacity 1.1s; } .scene-fixe canvas.pret { opacity: 1; }
 .nom { position: absolute; left: clamp(16px, 4vw, 58px); top: clamp(84px, 13svh, 140px); font-size: clamp(3.4rem, 10.4vw, 11.5rem); font-weight: 200; line-height: .95; letter-spacing: -0.06em; color: #f4f7f9; opacity: calc(1 - var(--p, 0)); transform: translateY(calc(var(--p, 0) * -14vh)); }
 .nom span { display: block; }

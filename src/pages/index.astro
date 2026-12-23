@@ -12,8 +12,8 @@ const [prenom, ...reste] = site.nom.split(" ");
 <Base>
   <section class="scene" id="scene">
     <div class="scene-fixe">
-      <h1 class="nom" id="nom"><span>{prenom}</span><span>{reste.join(" ")}</span></h1>
       <img class="secours" src={url("/images/robot-cellule.webp")} alt="" hidden />
+      <h1 class="nom" id="nom"><span>{prenom}</span><span>{reste.join(" ")}</span></h1>
       <canvas id="cellule" role="img" aria-label="Robot industriel orange qui déplace un compteur d'eau sous une caméra"></canvas>
       <div class="cible" id="cible" aria-hidden="true"><i></i><b>Compteur repéré</b></div>
     </div>
