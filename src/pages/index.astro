@@ -1,19 +1,43 @@
 ---
 import Base from "../layouts/Base.astro";
-import Accueil from "../components/Accueil.astro";
-import ProjetsPhares from "../components/ProjetsPhares.astro";
+import Robot from "../components/Robot.astro";
+import Carte from "../components/Carte.astro";
 import Frise from "../components/Frise.astro";
-import Competences from "../components/Competences.astro";
-import { parcours, formations } from "../site.js";
+import { lireProjets } from "../projets.js";
+import { url } from "../liens.js";
+import { site, reperes, methode, parcours, etudes, competences } from "../site.js";
+const tous = await lireProjets();
+const phares = tous.filter((p) => p.data.misEnAvant);
 ---
 <Base>
-  <Accueil />
-  <ProjetsPhares />
-  <section class="section" id="parcours" aria-labelledby="titre-parcours">
-    <div class="container"><h2 id="titre-parcours">Parcours</h2><Frise elements={parcours.slice(0, 3)} /></div>
+  <section class="accueil">
+    <div class="large accueil-grille">
+      <div class="accueil-texte">
+        <h1>{site.titre}</h1>
+        <p>{site.accroche}</p>
+        <p class="actions"><a class="bouton" href="#projets">Voir mes projets</a><a class="bouton creux" href={`mailto:${site.email}`}>Me contacter</a></p>
+      </div>
+      <Robot suivre />
+    </div>
   </section>
-  <section class="section" id="etudes" aria-labelledby="titre-etudes">
-    <div class="container"><h2 id="titre-etudes">Études</h2><Frise elements={formations} /></div>
+  <section class="reperes" aria-label="En bref"><dl class="large">
+    {reperes.map((r) => <div><dt>{r.valeur}</dt><dd>{r.texte}</dd></div>)}
+  </dl></section>
+  <section class="bloc large" id="projets">
+    <h2>Mes projets, du robot à la station d'épuration</h2>
+    <div class="cartes">{phares.map((p) => <Carte projet={p} />)}</div>
+    {tous.length > phares.length && <p class="actions"><a class="bouton" href={url("/projets/")}>Tous les projets</a></p>}
   </section>
-  <Competences />
+  <section class="methode" id="methode"><div class="large">
+    <h2>Un projet, je le suis du premier plan au dernier réglage</h2>
+    <ol>{methode.map((m) => <li><h3>{m.titre}</h3><p>{m.texte}</p></li>)}</ol>
+  </div></section>
+  <section class="bloc large deux" id="parcours">
+    <div><h2>Expérience</h2><Frise elements={parcours} /></div>
+    <div id="etudes"><h2>Études</h2><Frise elements={etudes} /></div>
+  </section>
+  <section class="competences" id="competences"><div class="large">
+    <h2>Mes outils</h2>
+    <dl>{competences.map((c) => <div><dt>{c.titre}</dt><dd>{c.liste.map((x) => <span>{x}</span>)}</dd></div>)}</dl>
+  </div></section>
 </Base>

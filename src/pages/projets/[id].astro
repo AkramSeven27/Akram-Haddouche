@@ -1,30 +1,32 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import Media from "../../components/Media.astro";
+import Visuel from "../../components/Visuel.astro";
 import { lireProjets } from "../../projets.js";
 import { url } from "../../liens.js";
 export async function getStaticPaths() {
-  return (await lireProjets()).map((projet) => ({ params: { id: projet.id }, props: { projet } }));
+  const tous = await lireProjets();
+  return tous.map((projet, i) => ({ params: { id: projet.id }, props: { projet, suivant: tous[(i + 1) % tous.length] } }));
 }
-const { projet } = Astro.props;
-const { data } = projet;
+const { projet, suivant } = Astro.props;
+const { data, id } = projet;
 const { Content } = await render(projet);
 ---
-<Base titre={data.titre} description={data.resume}>
-  <article class="page">
-    <a class="retour" href={url("/projets/")}>Tous les projets</a>
-    <h1>{data.titre}</h1>
-    <p class="page-intro">{data.resume}</p>
-    <div class="projet-media"><Media src={data.media} alt={data.mediaAlt} class="project-media-element" direct /></div>
-    <div class="projet-corps">
-      <div class="prose"><Content /></div>
-      <aside class="fiche"><dl>
-        <dt>Cadre</dt><dd>{data.cadre}</dd>
-        <dt>Période</dt><dd>{data.periode}</dd>
-        <dt>Rôle</dt><dd>{data.role}</dd>
-        <dt>Technologies</dt><dd>{data.technologies.join(", ")}</dd>
-      </dl></aside>
-    </div>
+<Base titre={data.titre} description={data.resume} couleur={data.couleur}>
+  <article>
+    <header class="projet-tete"><div class="large">
+      <div class="projet-titre"><a class="retour" href={url("/#projets")}>Retour aux projets</a><h1>{data.titre}</h1><p>{data.resume}</p></div>
+      <div class="projet-visuel" style={`view-transition-name:v-${id}`}><Visuel data={data} /></div>
+    </div></header>
+    <dl class="fiche large">
+      <div><dt>Cadre</dt><dd>{data.cadre}</dd></div><div><dt>Période</dt><dd>{data.periode}</dd></div>
+      <div><dt>Mon rôle</dt><dd>{data.role}</dd></div><div><dt>Technologies</dt><dd>{data.technologies.join(", ")}</dd></div>
+    </dl>
+    <div class="recit large"><Content /></div>
+    {data.avantApres.length > 0 && <section class="avant-apres large"><h2>Ce qui a changé</h2>
+      {data.avantApres.map((l) => <div class="ligne"><h3>{l.sujet}</h3><p class="avant"><span>Avant</span>{l.avant}</p><p class="apres"><span>Après</span>{l.apres}</p></div>)}
+    </section>}
+    {data.etapes.length > 0 && <section class="etapes"><div class="large"><h2>Ce que j'ai fait</h2><ol>{data.etapes.map((e) => <li><h3>{e.titre}</h3><p>{e.texte}</p></li>)}</ol></div></section>}
+    <a class={`suivant c-${suivant.data.couleur}`} href={url(`/projets/${suivant.id}/`)}><div class="large"><span>Projet suivant</span><strong>{suivant.data.titre}</strong><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></div></a>
   </article>
 </Base>

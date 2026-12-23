@@ -1,23 +1,20 @@
 ---
-import "@fontsource-variable/montserrat";
-import "@fontsource-variable/source-serif-4";
-import "../styles/global.scss";
-import Menu from "../components/Menu.astro";
-import Contact from "../components/Contact.astro";
-import { site } from "../site.js";
+import "@fontsource-variable/archivo/wdth.css";
+import "../styles/site.css";
+import { site, menu } from "../site.js";
 import { url } from "../liens.js";
-const { titre, description = site.description } = Astro.props;
-const titreComplet = titre ? `${titre} | ${site.nom}` : `${site.nom} | Automatisme et robotique`;
+const { titre, description = site.description, couleur = "orange" } = Astro.props;
+const complet = titre ? `${titre} | ${site.nom}` : `${site.nom} | ${site.metier}`;
 const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titreComplet}</title>
+    <title>{complet}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={titreComplet} />
+    <meta property="og:title" content={complet} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
@@ -26,26 +23,19 @@ const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
     {Astro.site && <meta property="og:image" content={new URL(url("/images/apercu.png"), Astro.site).href} />}
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
-    <script is:inline>
-      (function () {
-        var r = document.documentElement, t;
-        try { t = localStorage.getItem("theme"); } catch (e) {}
-        if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        r.setAttribute("data-theme", t);
-        r.classList.add("js");
-      })();
-    </script>
   </head>
-  <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <Menu />
-    <main id="contenu" tabindex="-1"><slot /></main>
-    <Contact />
-    <script>
-      const vus = new IntersectionObserver((entrees) => {
-        for (const e of entrees) if (e.isIntersecting) { e.target.classList.add("is-visible"); vus.unobserve(e.target); }
-      }, { rootMargin: "0px 0px -40px 0px" });
-      document.querySelectorAll(".fade-in-section").forEach((el) => vus.observe(el));
-    </script>
+  <body class={`c-${couleur}`}>
+    <a class="saut" href="#contenu">Aller au contenu</a>
+    <header class="tete"><nav class="large" aria-label="Menu principal">
+      <a class="marque" href={url("/")}>{site.nom}</a>
+      {menu.map((m) => <a class:list={{ "bureau": !m.mobile }} href={url(m.lien)}>{m.titre}</a>)}
+    </nav></header>
+    <main id="contenu"><slot /></main>
+    <footer id="contact"><div class="large">
+      <h2>Un poste ou un projet à me proposer ?</h2>
+      <a class="courriel" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="liens"><a href={site.linkedin}>LinkedIn</a><a href={site.github}>GitHub</a>{site.cv && <a href={url(site.cv)}>Télécharger le CV</a>}</p>
+      <p class="fin">© {new Date().getFullYear()} {site.nom}</p>
+    </div></footer>
   </body>
 </html>

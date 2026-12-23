@@ -1,8 +1,6 @@
 ---
 const { elements } = Astro.props;
 ---
-<ol class="parcours">
-  {elements.map((e) => (
-    <li><span class="periode">{e.periode}</span><div><h3>{e.titre}</h3>{e.lieu && <p class="lieu">{e.lieu}</p>}{e.detail && <p class="detail">{e.detail}</p>}</div></li>
-  ))}
+<ol class="frise">
+  {elements.map((e) => <li><p class="quand">{e.periode}</p><div><h4>{e.titre}</h4><p class="ou">{e.lieu}</p>{e.detail && <p>{e.detail}</p>}</div></li>)}
 </ol>

@@ -1,22 +1,28 @@
 ---
-titre: Titre du projet
+titre: Titre court du projet
 resume: Une phrase qui dit ce que fait le projet.
 categorie: Automatisme
 periode: "2026"
 cadre: Entreprise ou école
 role: Votre rôle
 technologies: [Techno 1, Techno 2]
-points:
-  - Première contribution concrète
+couleur: orange # gris, bleu, turquoise, jaune ou orange
 media: /images/nom-du-projet.webp
 mediaAlt: Description de l'image
+etapes:
+  - titre: Première étape
+    texte: Ce que vous avez fait.
+# avantApres:
+#   - sujet: Automate
+#     avant: Ancien matériel
+#     apres: Nouveau matériel
 ordre: 5
 misEnAvant: false
 brouillon: true
 ---
 
-## Contexte
+## Le besoin
 
 ## Mon rôle
 
-## Résultat
+## Le résultat

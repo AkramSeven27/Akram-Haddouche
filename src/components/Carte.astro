@@ -1,0 +1,15 @@
+---
+import Visuel from "./Visuel.astro";
+import { url } from "../liens.js";
+const { projet, titre: Titre = "h3" } = Astro.props;
+const { data, id } = projet;
+---
+<a class={`carte c-${data.couleur}`} href={url(`/projets/${id}/`)}>
+  <div class="carte-visuel" style={`view-transition-name:v-${id}`}><Visuel data={data} /></div>
+  <div class="carte-texte">
+    <p class="carte-cadre">{data.brouillon ? "Brouillon" : data.categorie}, {data.cadre}</p>
+    <Titre>{data.titre}</Titre>
+    <p>{data.resume}</p>
+    <span class="voir">Voir le projet <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
+  </div>
+</a>

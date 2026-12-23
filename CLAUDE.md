@@ -3,9 +3,10 @@
 Site Astro statique, en français, publié sur GitHub Pages.
 
 ## Où modifier quoi
-- Projets : un fichier par projet dans `src/content/projets/` (modèle : `_modele.md`). Page, carte et filtre se créent seuls.
-- Identité, contact, menu, parcours, compétences : `src/site.js`
-- Couleurs : `src/styles/theme.scss` (thème clair et sombre)
+- Projets : un fichier par projet dans `src/content/projets/` (modèle : `_modele.md`). Page et carte se créent seules. `couleur` choisit la couleur de la page, `dessin` un dessin animé fourni, `media` une photo ou vidéo (elle remplace le dessin).
+- Identité, contact, menu, repères, méthode, parcours, études, compétences : `src/site.js`
+- Couleurs : haut de `src/styles/site.css`
+- Dessins animés : `src/components/Robot.astro` et `Dessin.astro`
 - Images et vidéos : `public/images/`
 
 ## Commandes
@@ -19,4 +20,5 @@ Site Astro statique, en français, publié sur GitHub Pages.
 - Pas d'adresse postale ni de téléphone dans le dépôt.
 - Tout lien interne passe par `url()` de `src/liens.js`.
 - Ne pas faire de commit ni de push sans accord explicite.
-- Textes courts : contexte, rôle, solution, résultat.
+- Textes courts : besoin, rôle, étapes, résultat.
+- Style : aplats de couleur franche, une couleur par projet, titres larges en Archivo. Pas de dégradé ni d'ombre.
